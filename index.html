@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tituladora + POH + Tablas Claves | Formato APA 7 - UNASAM</title>
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #eff6ff;
+            --secondary: #2563eb;
+            --accent: #d97706;
+            --success: #059669;
+            --danger: #dc2626;
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --border: #cbd5e1;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1220px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 32px;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.07);
+        }
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .save-status {
+            font-size: 0.82rem;
+            color: var(--success);
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+        h1 {
+            color: var(--primary);
+            text-align: center;
+            margin: 6px 0 4px 0;
+            font-size: 1.8rem;
+        }
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 22px;
+            font-size: 0.93rem;
+        }
+        .section-title {
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 9px 14px;
+            border-left: 4px solid var(--primary);
+            font-weight: 700;
+            font-size: 1rem;
+            margin: 22px 0 14px 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .form-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+        .form-group {
+            margin-bottom: 10px;
+        }
+        .form-group.full {
+            grid-column: span 2;
+        }
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 5px;
+            font-size: 0.88rem;
+            color: #334155;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 9px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.91rem;
+            box-sizing: border-box;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+        .alert-box {
+            background-color: #fef3c7;
+            border-left: 4px solid var(--accent);
+            padding: 12px 16px;
+            margin-bottom: 18px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: #92400e;
+            display: none;
+        }
+        .var-builder {
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 16px;
+            background: #f8fafc;
+        }
+        .var-builder h4 {
+            margin: 0 0 12px 0;
+            color: var(--primary);
+            font-size: 0.98rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .dim-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 10px;
+        }
+        .dim-header {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        .btn-add {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-add:hover { background-color: #1d4ed8; }
+        .btn-remove {
+            background-color: #ef4444;
+            color: white;
+            border: none;
+            padding: 0 10px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-remove:hover { background-color: #dc2626; }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .btn-main {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 13px 22px;
+            font-size: 0.98rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+            flex: 1.5;
+            min-width: 240px;
+        }
+        .btn-main:hover { background-color: #1d4ed8; }
+        .btn-sec {
+            background-color: #475569;
+            color: white;
+            border: none;
+            padding: 13px 18px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .btn-sec:hover { background-color: #334155; }
+        .btn-clear {
+            background-color: #fff;
+            color: var(--danger);
+            border: 1.5px solid var(--danger);
+            padding: 13px 18px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .btn-clear:hover {
+            background-color: var(--danger);
+            color: #fff;
+        }
+        .btn-apa {
+            background-color: #0f766e;
+            color: white;
+            border: none;
+            padding: 9px 16px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .btn-apa:hover { background-color: #115e59; }
+        .results-section {
+            margin-top: 34px;
+            border-top: 2px solid #cbd5e1;
+            padding-top: 24px;
+        }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .tab-btn {
+            padding: 10px 18px;
+            background: #e2e8f0;
+            border: none;
+            border-radius: 6px 6px 0 0;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #475569;
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        .result-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--secondary);
+            padding: 18px 22px;
+            margin-bottom: 22px;
+            border-radius: 0 8px 8px 0;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .card-header h3 {
+            margin: 0;
+            color: var(--primary);
+            font-size: 1.12rem;
+        }
+        .btn-copy {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 6px 14px;
+            font-size: 0.83rem;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-copy:hover { background-color: #047857; }
+        .apa-guide-box {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            font-size: 0.88rem;
+        }
+        .apa-guide-box ul {
+            margin: 6px 0 0 0;
+            padding-left: 20px;
+        }
+        .citation {
+            font-size: 0.84rem;
+            color: #334155;
+            background: #e2e8f0;
+            padding: 10px 14px;
+            border-radius: 4px;
+            margin-top: 14px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: #fff;
+            font-size: 0.85rem;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 9px 11px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #eff6ff;
+            color: var(--primary);
+            font-weight: 700;
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 7px;
+            font-size: 0.73rem;
+            font-weight: 600;
+            border-radius: 10px;
+            background-color: #dbeafe;
+            color: #1e40af;
+            margin-top: 4px;
+        }
+        .creator-credits {
+            margin-top: 36px;
+            padding-top: 16px;
+            border-top: 1px solid #cbd5e1;
+            text-align: center;
+            font-size: 0.86rem;
+            color: #475569;
+        }
+        @media (max-width: 850px) {
+            .form-grid, .form-grid-3 { grid-template-columns: 1fr; }
+            .form-group.full { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-bar">
+        <span class="save-status" id="saveStatus">Guardado automático activo (persiste al recargar)</span>
+        <button type="button" class="btn-apa" onclick="descargarDocumentoAPA7()">Descargar entregable en APA 7 (.doc)</button>
+    </div>
+
+    <h1>Tituladora + POH + Tablas Claves</h1>
+    <div class="subtitle">Investigación cuantitativa bivariada y multivariada | Escuela de Administración y Turismo - UNASAM</div>
+
+    <div id="alertEnfoque" class="alert-box">
+        <strong>Recomendación metodológica:</strong> Los trabajos de investigación en la Escuela de Administración y Turismo (UNASAM) son cuantitativos; se recomienda cambiar el enfoque a <strong>Cuantitativo</strong> para mantener coherencia con las exigencias de la facultad.
+    </div>
+
+    <!-- 1. PARÁMETROS Y CONECTORES -->
+    <div class="section-title">1. Enfoque, alcance, conector y delimitación (sin comas, con guiones)</div>
+    <div class="form-grid-3">
+        <div class="form-group">
+            <label for="enfoque">Enfoque de investigación:</label>
+            <select id="enfoque" onchange="verificarEnfoque(); guardarEstado();">
+                <option value="Cuantitativo">Cuantitativo</option>
+                <option value="Cualitativo">Cualitativo</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="alcance">Alcance del estudio:</label>
+            <select id="alcance" onchange="actualizarOpcionesConector(); guardarEstado();">
+                <option value="Correlacional">Correlacional</option>
+                <option value="Explicativo">Explicativo</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="conector">Conector profesional del título:</label>
+            <select id="conector" onchange="guardarEstado();"></select>
+        </div>
+    </div>
+
+    <div class="form-grid-3">
+        <div class="form-group">
+            <label for="tipoCruce">Cruce de dimensiones (POH):</label>
+            <select id="tipoCruce" onchange="guardarEstado();">
+                <option value="dim_vs_dim">Dimensión i de V1 con Dimensión j de V2</option>
+                <option value="v1_vs_dim2">Variable 1 completa con Dimensión j de V2</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="tipoEntidad">Contexto organizacional:</label>
+            <select id="tipoEntidad" onchange="guardarEstado();">
+                <option value="en la institución">En la institución</option>
+                <option value="en la empresa">En la empresa</option>
+                <option value="en la organización">En la organización</option>
+                <option value="en las empresas del rubro">En las empresas del rubro</option>
+                <option value="en las MYPES del rubro">En las MYPES del rubro</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="institucion">Org. / Empresa / Rubro:</label>
+            <input type="text" id="institucion" placeholder="Ej. GORE Áncash / BCP / rubro hotelero" oninput="guardarEstado();">
+        </div>
+    </div>
+
+    <div class="form-grid-3">
+        <div class="form-group">
+            <label for="poblacion">Población:</label>
+            <input type="text" id="poblacion" placeholder="Ej. trabajadores administrativos" oninput="guardarEstado();">
+        </div>
+
+        <div class="form-group">
+            <label for="lugar">Lugar:</label>
+            <input type="text" id="lugar" placeholder="Ej. Huaraz" oninput="guardarEstado();">
+        </div>
+
+        <div class="form-group">
+            <label for="anio">Año:</label>
+            <input type="text" id="anio" value="2026" placeholder="Ej. 2026" oninput="guardarEstado();">
+        </div>
+    </div>
+
+    <!-- 2. VARIABLES, DIMENSIONES E INDICADORES -->
+    <div class="section-title">2. Variables, dimensiones e indicadores (bivariado y multivariado)</div>
+    <div class="form-grid">
+        <div class="var-builder">
+            <h4>
+                <span>Variable 1</span>
+                <button type="button" class="btn-add" onclick="agregarDimension('v1'); guardarEstado();">+ Dimensión</button>
+            </h4>
+            <div class="form-group">
+                <label for="var1">Nombre de la Variable 1:</label>
+                <input type="text" id="var1" placeholder="Ej. Gestión del talento humano" oninput="guardarEstado();">
+            </div>
+            <div class="form-group">
+                <label for="autorVar1">Autor de referencia V1 (para Tabla OV):</label>
+                <input type="text" id="autorVar1" placeholder="Ej. Chiavenato (2020)" oninput="guardarEstado();">
+            </div>
+            <div id="contenedorDimV1"></div>
+        </div>
+
+        <div class="var-builder">
+            <h4>
+                <span>Variable 2 (asociada / dependiente)</span>
+                <button type="button" class="btn-add" onclick="agregarDimension('v2'); guardarEstado();">+ Dimensión</button>
+            </h4>
+            <div class="form-group">
+                <label for="var2">Nombre de la Variable 2:</label>
+                <input type="text" id="var2" placeholder="Ej. Desempeño laboral" oninput="guardarEstado();">
+            </div>
+            <div class="form-group">
+                <label for="autorVar2">Autor de referencia V2 (para Tabla OV):</label>
+                <input type="text" id="autorVar2" placeholder="Ej. Robbins y Judge (2019)" oninput="guardarEstado();">
+            </div>
+            <div id="contenedorDimV2"></div>
+        </div>
+    </div>
+
+    <div class="btn-group">
+        <button type="button" class="btn-main" onclick="generarTodo(true)">Generar Título, POH, Tabla OV y Matriz de Consistencia</button>
+        <button type="button" class="btn-sec" onclick="cargarEjemplo()">Cargar ejemplo</button>
+        <button type="button" class="btn-clear" onclick="limpiarTodo()">Limpiar todo</button>
+    </div>
+
+    <!-- RESULTADOS -->
+    <div class="results-section" id="seccionResultados" style="display:none;">
+        <div class="apa-guide-box">
+            <strong>Indicaciones de formato APA 7.ª edición aplicadas en la descarga:</strong>
+            <ul>
+                <li><strong>Tipografía y espaciado:</strong> Times New Roman 12 pt, interlineado doble (2.0), alineación a la izquierda y sangría de primera línea de 1,27 cm (0,5 in) en párrafos de texto.</li>
+                <li><strong>Márgenes y numeración:</strong> Márgenes uniformes de 2,54 cm (1 in) en todos los lados y numeración arábiga en la esquina superior derecha.</li>
+                <li><strong>Tablas APA 7:</strong> Etiqueta <em>Tabla X</em> en negrita arriba, título descriptivo en cursiva en la línea siguiente, líneas horizontales (superior, bajo encabezados e inferior) sin líneas verticales internas y <em>Nota</em> explicativa al pie de cada tabla.</li>
+                <li><strong>Referencias:</strong> Orden alfabético con sangría francesa (1,27 cm) para los autores metodológicos base.</li>
+            </ul>
+        </div>
+
+        <div class="tabs">
+            <button type="button" class="tab-btn active" onclick="cambiarTab('tabTitulo', this)">1. Título</button>
+            <button type="button" class="tab-btn" onclick="cambiarTab('tabPOH', this)">2. Matriz POH</button>
+            <button type="button" class="tab-btn" onclick="cambiarTab('tabOV', this)">3. Tabla OV</button>
+            <button type="button" class="tab-btn" onclick="cambiarTab('tabMC', this)">4. Matriz de Consistencia</button>
+        </div>
+
+        <div id="tabTitulo" class="tab-content active">
+            <div class="result-card">
+                <div class="card-header">
+                    <h3>Título generado (delimitación por guiones, sin comas)</h3>
+                    <button type="button" class="btn-copy" onclick="copiarElemento('txtTitulo')">Copiar título</button>
+                </div>
+                <p id="txtTitulo" style="font-weight: 600; font-size: 1.1rem; color: #0f172a; background: #fff; padding: 14px; border-radius: 6px; border: 1px solid #cbd5e1;"></p>
+                <div class="citation" id="citaTitulo"></div>
+            </div>
+        </div>
+
+        <div id="tabPOH" class="tab-content">
+            <div class="result-card">
+                <div class="card-header">
+                    <h3>Matriz POH (Problema, Objetivo e Hipótesis)</h3>
+                    <button type="button" class="btn-copy" onclick="copiarElemento('tablaPOHElement')">Copiar tabla POH</button>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table id="tablaPOHElement">
+                        <thead>
+                            <tr>
+                                <th style="width: 16%;">Nivel / cruce</th>
+                                <th style="width: 28%;">Problema</th>
+                                <th style="width: 28%;">Objetivo</th>
+                                <th style="width: 28%;">Hipótesis</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyPOH"></tbody>
+                    </table>
+                </div>
+                <div class="citation" id="citaPOH"></div>
+            </div>
+        </div>
+
+        <div id="tabOV" class="tab-content">
+            <div class="result-card">
+                <div class="card-header">
+                    <h3>Tabla de Operacionalización de Variables (OV)</h3>
+                    <button type="button" class="btn-copy" onclick="copiarElemento('tablaOVElement')">Copiar tabla OV</button>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table id="tablaOVElement">
+                        <thead>
+                            <tr>
+                                <th style="width: 14%;">Variable</th>
+                                <th style="width: 22%;">Definición conceptual</th>
+                                <th style="width: 20%;">Definición operacional</th>
+                                <th style="width: 15%;">Dimensiones</th>
+                                <th style="width: 15%;">Indicadores</th>
+                                <th style="width: 8%;">Ítems</th>
+                                <th style="width: 6%;">Escala</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyOV"></tbody>
+                    </table>
+                </div>
+                <div class="citation" id="citaOV"></div>
+            </div>
+        </div>
+
+        <div id="tabMC" class="tab-content">
+            <div class="result-card">
+                <div class="card-header">
+                    <h3>Matriz de Consistencia</h3>
+                    <button type="button" class="btn-copy" onclick="copiarElemento('tablaMCElement')">Copiar matriz</button>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table id="tablaMCElement">
+                        <thead>
+                            <tr>
+                                <th colspan="6" id="mcTituloHeader" style="background: #1e3a8a; color: #ffffff; text-align: center;"></th>
+                            </tr>
+                            <tr>
+                                <th style="width: 18%;">Problemas</th>
+                                <th style="width: 18%;">Objetivos</th>
+                                <th style="width: 18%;">Hipótesis</th>
+                                <th style="width: 14%;">Variables</th>
+                                <th style="width: 16%;">Dimensiones</th>
+                                <th style="width: 16%;">Metodología</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyMC"></tbody>
+                    </table>
+                </div>
+                <div class="citation" id="citaMC"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="creator-credits">
+        Créditos del creador: <strong>Luis Fernando Cacha Maguiña</strong> — Herramienta metodológica para investigación cuantitativa (UNASAM).
+    </div>
+</div>
+
+<script>
+const STORAGE_KEY = "tituladora_poh_tablas_unasam_v4";
+
+const CONECTORES_POR_ALCANCE = {
+    Correlacional: [
+        { value: "y su relación con", label: "y su relación con" },
+        { value: "y relación con", label: "y relación con" },
+        { value: "y asociación con", label: "y asociación con" }
+    ],
+    Explicativo: [
+        { value: "y su influencia en", label: "y su influencia en" },
+        { value: "e influencia en", label: "e influencia en" },
+        { value: "y su impacto en", label: "y su impacto en" },
+        { value: "e impacto en", label: "e impacto en" }
+    ]
+};
+
+const NOMBRES_PROPIOS_Y_SIGLAS = {
+    "gore": "GORE", "bcp": "BCP", "bbva": "BBVA", "sunat": "SUNAT", "unasam": "UNASAM",
+    "mypes": "MYPES", "mype": "MYPE", "pymes": "PYMES", "pyme": "PYME", "sbs": "SBS",
+    "bcrp": "BCRP", "mef": "MEF", "osce": "OSCE", "dircetur": "DIRCETUR", "ugel": "UGEL",
+    "huaraz": "Huaraz", "áncash": "Áncash", "ancash": "Áncash", "perú": "Perú", "peru": "Perú",
+    "lima": "Lima", "independencia": "Independencia", "carhuaz": "Carhuaz", "yungay": "Yungay",
+    "caraz": "Caraz", "huari": "Huari", "chimbote": "Chimbote", "chavín": "Chavín", "chavin": "Chavín"
+};
+
+let contadorDimV1 = 0;
+let contadorDimV2 = 0;
+let ultimoEstadoGenerado = null;
+
+window.onload = function () {
+    actualizarOpcionesConector();
+    if (!restaurarEstado()) {
+        agregarDimension("v1");
+        agregarDimension("v1");
+        agregarDimension("v2");
+        agregarDimension("v2");
+    }
+    verificarEnfoque();
+};
+
+function actualizarOpcionesConector(valorDeseado = null) {
+    const alcance = document.getElementById("alcance").value;
+    const selectConector = document.getElementById("conector");
+    const actual = valorDeseado || selectConector.value;
+    const lista = CONECTORES_POR_ALCANCE[alcance] || CONECTORES_POR_ALCANCE.Correlacional;
+
+    selectConector.innerHTML = lista
+        .map(c => `<option value="${c.value}">${c.label}</option>`)
+        .join("");
+
+    if (lista.some(c => c.value === actual)) {
+        selectConector.value = actual;
+    } else {
+        selectConector.value = lista[0].value;
+    }
+}
+
+function verificarEnfoque() {
+    const enfoque = document.getElementById("enfoque").value;
+    document.getElementById("alertEnfoque").style.display = (enfoque === "Cualitativo") ? "block" : "none";
+}
+
+function agregarDimension(variable, nombreDim = "", indicadoresTexto = "") {
+    const contenedor = document.getElementById(variable === "v1" ? "contenedorDimV1" : "contenedorDimV2");
+    const idNum = variable === "v1" ? ++contadorDimV1 : ++contadorDimV2;
+    const div = document.createElement("div");
+    div.className = "dim-item";
+    div.id = `dim_${variable}_${idNum}`;
+
+    const inputNombre = document.createElement("input");
+    inputNombre.type = "text";
+    inputNombre.className = "input-dim-nombre";
+    inputNombre.placeholder = "Dimensión (Ej. Planificación operativa)";
+    inputNombre.value = nombreDim;
+    inputNombre.oninput = guardarEstado;
+
+    const btnRemove = document.createElement("button");
+    btnRemove.type = "button";
+    btnRemove.className = "btn-remove";
+    btnRemove.title = "Eliminar dimensión";
+    btnRemove.textContent = "✕";
+    btnRemove.onclick = function () {
+        div.remove();
+        guardarEstado();
+    };
+
+    const header = document.createElement("div");
+    header.className = "dim-header";
+    header.appendChild(inputNombre);
+    header.appendChild(btnRemove);
+
+    const inputInd = document.createElement("input");
+    inputInd.type = "text";
+    inputInd.className = "input-dim-indicadores";
+    inputInd.placeholder = "Indicadores separados por coma (Ej. Cumplimiento de metas, Presupuesto ejecutado)";
+    inputInd.value = indicadoresTexto;
+    inputInd.oninput = guardarEstado;
+
+    div.appendChild(header);
+    div.appendChild(inputInd);
+    contenedor.appendChild(div);
+}
+
+// Formato tipo oración estricto: minúsculas en palabras comunes, mayúsculas en nombres propios/siglas y al inicio
+function formatearFraseInterna(texto) {
+    if (!texto) return "";
+    const palabras = texto.trim().split(/\s+/);
+    return palabras.map(palabra => {
+        const match = palabra.match(/^([¿¡"'(]*)([a-zA-ZáéíóúÁÉÍÓÚñÑüÜ0-9-]+)([.,;:?!"')]*)$/);
+        if (!match) return palabra;
+        const prefijo = match[1];
+        const nucleo = match[2];
+        const sufijo = match[3];
+        const clave = nucleo.toLowerCase();
+
+        if (NOMBRES_PROPIOS_Y_SIGLAS[clave]) {
+            return prefijo + NOMBRES_PROPIOS_Y_SIGLAS[clave] + sufijo;
+        }
+        // Siglas en mayúsculas de 2 a 6 letras ingresadas explícitamente
+        if (/^[A-ZÁÉÍÓÚÑ]{2,6}$/.test(nucleo)) {
+            return prefijo + nucleo + sufijo;
+        }
+        // Nombres propios ingresados con inicial mayúscula (ej. Empresa, institución o persona)
+        if (/^[A-ZÁÉÍÓÚÑ][a-záéíóúñü]+$/.test(nucleo)) {
+            return prefijo + nucleo + sufijo;
+        }
+        return prefijo + clave + sufijo;
+    }).join(" ");
+}
+
+function aplicarTipoOracion(oracion) {
+    const limpia = oracion.trim().replace(/\s+/g, " ");
+    if (!limpia) return "";
+    if (limpia.startsWith("¿")) {
+        return "¿" + limpia.charAt(1).toUpperCase() + limpia.slice(2);
+    }
+    return limpia.charAt(0).toUpperCase() + limpia.slice(1);
+}
+
+function leerDimensionesDOM(variable) {
+    const contenedor = document.getElementById(variable === "v1" ? "contenedorDimV1" : "contenedorDimV2");
+    const items = contenedor.querySelectorAll(".dim-item");
+    const dims = [];
+    items.forEach(item => {
+        const nombreRaw = item.querySelector(".input-dim-nombre").value.trim();
+        const indRaw = item.querySelector(".input-dim-indicadores").value.trim();
+        if (nombreRaw || indRaw) {
+            const nombreFormateado = formatearFraseInterna(nombreRaw || "Dimensión sin nombre");
+            const indicadores = indRaw
+                ? indRaw.split(/[,;]+/).map(i => aplicarTipoOracion(formatearFraseInterna(i))).filter(Boolean)
+                : ["Indicador 1", "Indicador 2"];
+            dims.push({
+                nombreRaw,
+                indRaw,
+                nombre: nombreFormateado,
+                indicadores
+            });
+        }
+    });
+    return dims;
+}
+
+function guardarEstado() {
+    const estado = {
+        enfoque: document.getElementById("enfoque").value,
+        alcance: document.getElementById("alcance").value,
+        conector: document.getElementById("conector").value,
+        tipoCruce: document.getElementById("tipoCruce").value,
+        tipoEntidad: document.getElementById("tipoEntidad").value,
+        institucion: document.getElementById("institucion").value,
+        poblacion: document.getElementById("poblacion").value,
+        lugar: document.getElementById("lugar").value,
+        anio: document.getElementById("anio").value,
+        var1: document.getElementById("var1").value,
+        autorVar1: document.getElementById("autorVar1").value,
+        var2: document.getElementById("var2").value,
+        autorVar2: document.getElementById("autorVar2").value,
+        dims1Raw: Array.from(document.querySelectorAll("#contenedorDimV1 .dim-item")).map(el => ({
+            nombre: el.querySelector(".input-dim-nombre").value,
+            indicadores: el.querySelector(".input-dim-indicadores").value
+        })),
+        dims2Raw: Array.from(document.querySelectorAll("#contenedorDimV2 .dim-item")).map(el => ({
+            nombre: el.querySelector(".input-dim-nombre").value,
+            indicadores: el.querySelector(".input-dim-indicadores").value
+        }))
+    };
+    try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+        const statusEl = document.getElementById("saveStatus");
+        if (statusEl) {
+            statusEl.textContent = "Guardado automático activo (persiste al recargar)";
+        }
+    } catch (e) {
+        console.warn("No se pudo guardar en localStorage:", e);
+    }
+}
+
+function restaurarEstado() {
+    try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return false;
+        const estado = JSON.parse(raw);
+
+        document.getElementById("enfoque").value = estado.enfoque || "Cuantitativo";
+        document.getElementById("alcance").value = estado.alcance || "Correlacional";
+        actualizarOpcionesConector(estado.conector);
+        document.getElementById("tipoCruce").value = estado.tipoCruce || "dim_vs_dim";
+        document.getElementById("tipoEntidad").value = estado.tipoEntidad || "en la institución";
+        document.getElementById("institucion").value = estado.institucion || "";
+        document.getElementById("poblacion").value = estado.poblacion || "";
+        document.getElementById("lugar").value = estado.lugar || "";
+        document.getElementById("anio").value = estado.anio || "2026";
+        document.getElementById("var1").value = estado.var1 || "";
+        document.getElementById("autorVar1").value = estado.autorVar1 || "";
+        document.getElementById("var2").value = estado.var2 || "";
+        document.getElementById("autorVar2").value = estado.autorVar2 || "";
+
+        document.getElementById("contenedorDimV1").innerHTML = "";
+        document.getElementById("contenedorDimV2").innerHTML = "";
+        contadorDimV1 = 0;
+        contadorDimV2 = 0;
+
+        const d1 = Array.isArray(estado.dims1Raw) && estado.dims1Raw.length ? estado.dims1Raw : [{ nombre: "", indicadores: "" }, { nombre: "", indicadores: "" }];
+        const d2 = Array.isArray(estado.dims2Raw) && estado.dims2Raw.length ? estado.dims2Raw : [{ nombre: "", indicadores: "" }, { nombre: "", indicadores: "" }];
+
+        d1.forEach(item => agregarDimension("v1", item.nombre, item.indicadores));
+        d2.forEach(item => agregarDimension("v2", item.nombre, item.indicadores));
+
+        if (estado.var1 && estado.var2 && estado.institucion && estado.poblacion && estado.lugar) {
+            generarTodo(false);
+        }
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
+
+function limpiarTodo() {
+    if (!confirm("¿Deseas borrar todos los datos ingresados y el historial guardado en el navegador?")) {
+        return;
+    }
+    localStorage.removeItem(STORAGE_KEY);
+    ultimoEstadoGenerado = null;
+
+    document.getElementById("enfoque").value = "Cuantitativo";
+    document.getElementById("alcance").value = "Correlacional";
+    actualizarOpcionesConector();
+    document.getElementById("tipoCruce").value = "dim_vs_dim";
+    document.getElementById("tipoEntidad").value = "en la institución";
+    document.getElementById("institucion").value = "";
+    document.getElementById("poblacion").value = "";
+    document.getElementById("lugar").value = "";
+    document.getElementById("anio").value = "2026";
+    document.getElementById("var1").value = "";
+    document.getElementById("autorVar1").value = "";
+    document.getElementById("var2").value = "";
+    document.getElementById("autorVar2").value = "";
+
+    document.getElementById("contenedorDimV1").innerHTML = "";
+    document.getElementById("contenedorDimV2").innerHTML = "";
+    contadorDimV1 = 0;
+    contadorDimV2 = 0;
+
+    agregarDimension("v1");
+    agregarDimension("v1");
+    agregarDimension("v2");
+    agregarDimension("v2");
+
+    verificarEnfoque();
+    document.getElementById("seccionResultados").style.display = "none";
+}
+
+function cargarEjemplo() {
+    document.getElementById("enfoque").value = "Cuantitativo";
+    document.getElementById("alcance").value = "Correlacional";
+    actualizarOpcionesConector("y su relación con");
+    document.getElementById("tipoCruce").value = "dim_vs_dim";
+    document.getElementById("tipoEntidad").value = "en la institución";
+    document.getElementById("institucion").value = "GORE Áncash";
+    document.getElementById("poblacion").value = "trabajadores administrativos";
+    document.getElementById("lugar").value = "Huaraz";
+    document.getElementById("anio").value = "2026";
+    document.getElementById("var1").value = "gestión administrativa";
+    document.getElementById("autorVar1").value = "Chiavenato (2020)";
+    document.getElementById("var2").value = "calidad del servicio";
+    document.getElementById("autorVar2").value = "Parasuraman et al. (1988)";
+
+    document.getElementById("contenedorDimV1").innerHTML = "";
+    document.getElementById("contenedorDimV2").innerHTML = "";
+    contadorDimV1 = 0;
+    contadorDimV2 = 0;
+
+    agregarDimension("v1", "planificación estratégica", "cumplimiento de metas, planes operativos, asignación presupuestal");
+    agregarDimension("v1", "control interno", "supervisión de procesos, evaluación de resultados, acciones correctivas");
+
+    agregarDimension("v2", "capacidad de respuesta", "tiempo de atención, disposición de ayuda, rapidez en trámites");
+    agregarDimension("v2", "confiabilidad", "seguridad en el trámite, cumplimiento de plazos, precisión de información");
+
+    verificarEnfoque();
+    guardarEstado();
+    generarTodo(true);
+}
+
+function generarTodo(desplazar = true) {
+    const enfoque = document.getElementById("enfoque").value;
+    const alcance = document.getElementById("alcance").value;
+    const conector = document.getElementById("conector").value;
+    const tipoCruce = document.getElementById("tipoCruce").value;
+    const tipoEntidad = document.getElementById("tipoEntidad").value;
+
+    const rawInst = document.getElementById("institucion").value.trim();
+    const rawPob = document.getElementById("poblacion").value.trim();
+    const rawLugar = document.getElementById("lugar").value.trim();
+    const rawAnio = document.getElementById("anio").value.trim() || "2026";
+    const rawVar1 = document.getElementById("var1").value.trim();
+    const rawVar2 = document.getElementById("var2").value.trim();
+    const autorVar1 = document.getElementById("autorVar1").value.trim() || "Autor de V1 (año)";
+    const autorVar2 = document.getElementById("autorVar2").value.trim() || "Autor de V2 (año)";
+
+    if (!rawVar1 || !rawVar2 || !rawInst || !rawPob || !rawLugar) {
+        alert("Completa Variable 1, Variable 2, Org./Empresa/Rubro, Población y Lugar.");
+        return;
+    }
+
+    const var1 = formatearFraseInterna(rawVar1);
+    const var2 = formatearFraseInterna(rawVar2);
+    const institucion = formatearFraseInterna(rawInst);
+    const poblacion = formatearFraseInterna(rawPob);
+    const lugar = formatearFraseInterna(rawLugar);
+
+    const dims1 = leerDimensionesDOM("v1");
+    const dims2 = leerDimensionesDOM("v2");
+
+    if (dims1.length === 0 || dims2.length === 0) {
+        alert("Ingresa al menos una dimensión para cada variable.");
+        return;
+    }
+
+    // 1. Título sin comas, separado estrictamente por guiones, en formato tipo oración
+    const delimitacionGuiones = `${tipoEntidad} ${institucion} - ${poblacion} - ${lugar} - ${rawAnio}`;
+    const tituloFinal = aplicarTipoOracion(`${var1} ${conector} ${var2} ${delimitacionGuiones}`);
+
+    document.getElementById("txtTitulo").innerText = tituloFinal;
+
+    const notaSampieriVillanueva = (alcance === "Correlacional")
+        ? "Lineamientos de formulación de planteamientos y alcance correlacional basados en Hernández-Sampieri y Mendoza (2018, pp. 38-45, 109-111) y Villanueva (2022, pp. 48-58), bajo el enfoque cuantitativo de la Escuela de Administración y Turismo (UNASAM)."
+        : "Lineamientos de formulación de planteamientos y alcance explicativo basados en Hernández-Sampieri y Mendoza (2018, pp. 38-45, 111-113) y Villanueva (2022, pp. 52-64), bajo el enfoque cuantitativo de la Escuela de Administración y Turismo (UNASAM).";
+
+    document.getElementById("citaTitulo").innerHTML = `<strong>Fundamento teórico (Sampieri y Villanueva):</strong> ${notaSampieriVillanueva}`;
+
+    // 2. POH (General y Específicos)
+    const listaPOH = [];
+    const esExplicativo = (alcance === "Explicativo");
+
+    function agregarFilaPOH(nivel, cruce, elemA, elemB) {
+        let prob, obj, hip;
+        if (!esExplicativo) {
+            prob = aplicarTipoOracion(`¿Qué relación existe entre ${elemA} y ${elemB} ${delimitacionGuiones}?`);
+            obj = aplicarTipoOracion(`Determinar la relación que existe entre ${elemA} y ${elemB} ${delimitacionGuiones}.`);
+            hip = aplicarTipoOracion(`Existe una relación directa y significativa entre ${elemA} y ${elemB} ${delimitacionGuiones}.`);
+        } else {
+            prob = aplicarTipoOracion(`¿De qué manera ${elemA} influye en ${elemB} ${delimitacionGuiones}?`);
+            obj = aplicarTipoOracion(`Explicar la influencia de ${elemA} en ${elemB} ${delimitacionGuiones}.`);
+            hip = aplicarTipoOracion(`${aplicarTipoOracion(elemA)} influye positiva y significativamente en ${elemB} ${delimitacionGuiones}.`);
+        }
+        listaPOH.push({ nivel, cruce, prob, obj, hip });
+    }
+
+    agregarFilaPOH("General", "V1 ↔ V2", var1, var2);
+
+    let idxEsp = 1;
+    if (tipoCruce === "dim_vs_dim") {
+        for (let i = 0; i < dims1.length; i++) {
+            for (let j = 0; j < dims2.length; j++) {
+                agregarFilaPOH(`Específico ${idxEsp++}`, `D${i + 1}(V1) ↔ D${j + 1}(V2)`, dims1[i].nombre, dims2[j].nombre);
+            }
+        }
+    } else {
+        for (let j = 0; j < dims2.length; j++) {
+            agregarFilaPOH(`Específico ${idxEsp++}`, `V1 ↔ D${j + 1}(V2)`, var1, dims2[j].nombre);
+        }
+    }
+
+    document.getElementById("tbodyPOH").innerHTML = listaPOH.map(item => `
+        <tr>
+            <td><strong>${item.nivel}</strong><br><span class="badge">${item.cruce}</span></td>
+            <td>${item.prob}</td>
+            <td>${item.obj}</td>
+            <td>${item.hip}</td>
+        </tr>
+    `).join("");
+
+    document.getElementById("citaPOH").innerHTML = `<strong>Coherencia POH (Sampieri y Villanueva):</strong> Estructura de consistencia entre problema, objetivo e hipótesis según Hernández-Sampieri y Mendoza (2018, pp. 40-45, 124-131) y Villanueva (2022, pp. 52-64).`;
+
+    // 3. Tabla OV
+    let contadorItem = 1;
+    const filasOVData = [];
+
+    function procesarVariableOV(nombreVar, autorVar, dimensiones, etiquetaVar) {
+        const totalFilas = dimensiones.reduce((sum, d) => sum + d.indicadores.length, 0);
+        const dimsTexto = dimensiones.map(d => d.nombre).join(", ");
+        const defConc = aplicarTipoOracion(`Según ${autorVar}, ${nombreVar} comprende el constructo teórico definido en la literatura especializada.`);
+        const defOp = aplicarTipoOracion(`Se medirá mediante un cuestionario aplicado a los ${poblacion} sobre las dimensiones ${dimsTexto}, usando escala ordinal tipo Likert.`);
+
+        let primeraVar = true;
+        dimensiones.forEach(dim => {
+            const filasDim = dim.indicadores.length;
+            let primeraDim = true;
+            dim.indicadores.forEach(ind => {
+                const itemLabel = `Ítem ${contadorItem++}`;
+                filasOVData.push({
+                    etiquetaVar,
+                    nombreVar: aplicarTipoOracion(nombreVar),
+                    defConc,
+                    defOp,
+                    totalFilas,
+                    primeraVar,
+                    dimNombre: aplicarTipoOracion(dim.nombre),
+                    filasDim,
+                    primeraDim,
+                    indicador: ind,
+                    itemLabel,
+                    escala: "Likert (1-5)"
+                });
+                primeraVar = false;
+                primeraDim = false;
+            });
+        });
+    }
+
+    procesarVariableOV(var1, autorVar1, dims1, "Variable 1");
+    procesarVariableOV(var2, autorVar2, dims2, "Variable 2");
+
+    document.getElementById("tbodyOV").innerHTML = filasOVData.map(row => {
+        let html = "<tr>";
+        if (row.primeraVar) {
+            html += `
+                <td rowspan="${row.totalFilas}"><strong>${row.nombreVar}</strong><br><span class="badge">${row.etiquetaVar}</span></td>
+                <td rowspan="${row.totalFilas}">${row.defConc}</td>
+                <td rowspan="${row.totalFilas}">${row.defOp}</td>
+            `;
+        }
+        if (row.primeraDim) {
+            html += `<td rowspan="${row.filasDim}"><strong>${row.dimNombre}</strong></td>`;
+        }
+        html += `
+            <td>${row.indicador}</td>
+            <td style="text-align:center;">${row.itemLabel}</td>
+            <td>${row.escala}</td>
+        </tr>`;
+        return html;
+    }).join("");
+
+    document.getElementById("citaOV").innerHTML = `<strong>Operacionalización (Sampieri y Villanueva):</strong> Definición conceptual, operacional, dimensiones e indicadores estructurados conforme a Hernández-Sampieri y Mendoza (2018, pp. 122-126) y Villanueva (2022, pp. 65-72).`;
+
+    // 4. Matriz de Consistencia
+    document.getElementById("mcTituloHeader").innerText = `Título: ${tituloFinal}`;
+
+    const probsHTML = listaPOH.map(i => `<p style="margin:0 0 8px 0;"><strong>${i.nivel}:</strong> ${i.prob}</p>`).join("");
+    const objsHTML = listaPOH.map(i => `<p style="margin:0 0 8px 0;"><strong>${i.nivel}:</strong> ${i.obj}</p>`).join("");
+    const hipsHTML = listaPOH.map(i => `<p style="margin:0 0 8px 0;"><strong>${i.nivel}:</strong> ${i.hip}</p>`).join("");
+
+    const dims1List = dims1.map((d, k) => `<li>D1.${k + 1}: ${aplicarTipoOracion(d.nombre)}</li>`).join("");
+    const dims2List = dims2.map((d, k) => `<li>D2.${k + 1}: ${aplicarTipoOracion(d.nombre)}</li>`).join("");
+
+    const metHTML = `
+        <p style="margin:0 0 6px 0;"><strong>Enfoque:</strong> ${enfoque}</p>
+        <p style="margin:0 0 6px 0;"><strong>Tipo:</strong> Aplicada</p>
+        <p style="margin:0 0 6px 0;"><strong>Alcance:</strong> ${alcance}</p>
+        <p style="margin:0 0 6px 0;"><strong>Diseño:</strong> No experimental, transversal</p>
+        <p style="margin:0 0 6px 0;"><strong>Población:</strong> ${aplicarTipoOracion(poblacion)} (${institucion})</p>
+        <p style="margin:0;"><strong>Instrumento:</strong> Cuestionario (Likert)</p>
+    `;
+
+    document.getElementById("tbodyMC").innerHTML = `
+        <tr>
+            <td>${probsHTML}</td>
+            <td>${objsHTML}</td>
+            <td>${hipsHTML}</td>
+            <td>
+                <p style="margin:0 0 10px 0;"><strong>Variable 1:</strong><br>${aplicarTipoOracion(var1)}</p>
+                <p style="margin:0;"><strong>Variable 2:</strong><br>${aplicarTipoOracion(var2)}</p>
+            </td>
+            <td>
+                <p style="margin:0 0 4px 0;"><strong>Dimensiones V1:</strong></p>
+                <ul style="margin:0 0 10px 0; padding-left:16px;">${dims1List}</ul>
+                <p style="margin:0 0 4px 0;"><strong>Dimensiones V2:</strong></p>
+                <ul style="margin:0; padding-left:16px;">${dims2List}</ul>
+            </td>
+            <td>${metHTML}</td>
+        </tr>
+    `;
+
+    document.getElementById("citaMC").innerHTML = `<strong>Matriz de consistencia:</strong> Integración metodológica alineada con Villanueva (2022, pp. 74-79) y Vara-Horna (2015, pp. 295-302).`;
+
+    ultimoEstadoGenerado = {
+        enfoque, alcance, conector, tipoCruce, institucion, poblacion, lugar, anio: rawAnio,
+        var1: aplicarTipoOracion(var1),
+        var2: aplicarTipoOracion(var2),
+        autorVar1, autorVar2,
+        tituloFinal, listaPOH, filasOVData, dims1, dims2
+    };
+
+    guardarEstado();
+    const resEl = document.getElementById("seccionResultados");
+    resEl.style.display = "block";
+    if (desplazar) {
+        resEl.scrollIntoView({ behavior: "smooth" });
+    }
+}
+
+function cambiarTab(tabId, btn) {
+    document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+    document.getElementById(tabId).classList.add("active");
+    btn.classList.add("active");
+}
+
+function copiarElemento(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const range = document.createRange();
+    range.selectNode(el);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    try {
+        document.execCommand("copy");
+        alert("Copiado al portapapeles.");
+    } catch (e) {
+        alert("Selecciona y copia el contenido manualmente.");
+    }
+    sel.removeAllRanges();
+}
+
+function descargarDocumentoAPA7() {
+    if (!ultimoEstadoGenerado) {
+        generarTodo(false);
+        if (!ultimoEstadoGenerado) return;
+    }
+
+    const d = ultimoEstadoGenerado;
+
+    const filasPOHDoc = d.listaPOH.map(item => `
+        <tr>
+            <td>${item.nivel} (${item.cruce})</td>
+            <td>${item.prob}</td>
+            <td>${item.obj}</td>
+            <td>${item.hip}</td>
+        </tr>
+    `).join("");
+
+    const filasOVDoc = d.filasOVData.map(row => {
+        let celdas = "";
+        if (row.primeraVar) {
+            celdas += `
+                <td rowspan="${row.totalFilas}">${row.nombreVar}</td>
+                <td rowspan="${row.totalFilas}">${row.defConc}</td>
+                <td rowspan="${row.totalFilas}">${row.defOp}</td>
+            `;
+        }
+        if (row.primeraDim) {
+            celdas += `<td rowspan="${row.filasDim}">${row.dimNombre}</td>`;
+        }
+        celdas += `
+            <td>${row.indicador}</td>
+            <td>${row.itemLabel}</td>
+            <td>${row.escala}</td>
+        `;
+        return `<tr>${celdas}</tr>`;
+    }).join("");
+
+    const dims1Doc = d.dims1.map((x, i) => `D1.${i + 1}: ${aplicarTipoOracion(x.nombre)}`).join("<br>");
+    const dims2Doc = d.dims2.map((x, i) => `D2.${i + 1}: ${aplicarTipoOracion(x.nombre)}`).join("<br>");
+    const probsDoc = d.listaPOH.map(x => `<strong>${x.nivel}:</strong> ${x.prob}`).join("<br>");
+    const objsDoc = d.listaPOH.map(x => `<strong>${x.nivel}:</strong> ${x.obj}`).join("<br>");
+    const hipsDoc = d.listaPOH.map(x => `<strong>${x.nivel}:</strong> ${x.hip}`).join("<br>");
+
+    const htmlAPA7 = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:w="urn:schemas-microsoft-com:office:word"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+            <meta charset="utf-8">
+            <title>Entregable Metodológico APA 7</title>
+            <style>
+                @page {
+                    size: letter;
+                    margin: 1in 1in 1in 1in;
+                }
+                body {
+                    font-family: "Times New Roman", Times, serif;
+                    font-size: 12pt;
+                    line-height: 2.0;
+                    color: #000000;
+                }
+                h1 {
+                    font-size: 14pt;
+                    font-weight: bold;
+                    text-align: center;
+                    margin-top: 0;
+                    margin-bottom: 18pt;
+                }
+                h2 {
+                    font-size: 12pt;
+                    font-weight: bold;
+                    margin-top: 18pt;
+                    margin-bottom: 6pt;
+                }
+                p {
+                    margin-top: 0;
+                    margin-bottom: 12pt;
+                    text-align: left;
+                }
+                p.sangria {
+                    text-indent: 0.5in;
+                }
+                p.ref {
+                    padding-left: 0.5in;
+                    text-indent: -0.5in;
+                    margin-bottom: 12pt;
+                }
+                .apa-table-label {
+                    font-weight: bold;
+                    margin-top: 14pt;
+                    margin-bottom: 2pt;
+                }
+                .apa-table-title {
+                    font-style: italic;
+                    margin-top: 0;
+                    margin-bottom: 6pt;
+                }
+                table.apa-table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    border-top: 1.5pt solid #000000;
+                    border-bottom: 1.5pt solid #000000;
+                    font-size: 10.5pt;
+                    line-height: 1.4;
+                }
+                table.apa-table th {
+                    border-top: 1.5pt solid #000000;
+                    border-bottom: 1pt solid #000000;
+                    padding: 6pt;
+                    text-align: left;
+                    font-weight: bold;
+                }
+                table.apa-table td {
+                    border: none;
+                    padding: 6pt;
+                    text-align: left;
+                    vertical-align: top;
+                }
+                .apa-note {
+                    font-size: 10.5pt;
+                    line-height: 1.4;
+                    margin-top: 4pt;
+                    margin-bottom: 14pt;
+                }
+            </style>
+        </head>
+        <body>
+            <h1>${d.tituloFinal}</h1>
+
+            <h2>Planteamiento y matriz POH</h2>
+            <p class="sangria">El presente estudio se desarrolla bajo el enfoque ${d.enfoque.toLowerCase()} y alcance ${d.alcance.toLowerCase()}, en concordancia con los criterios metodológicos de Hernández-Sampieri y Mendoza (2018) y Villanueva (2022) para investigaciones de la Escuela de Administración y Turismo de la UNASAM.</p>
+
+            <p class="apa-table-label">Tabla 1</p>
+            <p class="apa-table-title">Matriz POH de problema, objetivo e hipótesis</p>
+            <table class="apa-table">
+                <thead>
+                    <tr>
+                        <th>Nivel y cruce</th>
+                        <th>Problema</th>
+                        <th>Objetivo</th>
+                        <th>Hipótesis</th>
+                    </tr>
+                </thead>
+                <tbody>${filasPOHDoc}</tbody>
+            </table>
+            <p class="apa-note"><em>Nota.</em> Elaboración propia basada en los lineamientos de Hernández-Sampieri y Mendoza (2018) y Villanueva (2022).</p>
+
+            <h2>Operacionalización de variables</h2>
+            <p class="apa-table-label">Tabla 2</p>
+            <p class="apa-table-title">Operacionalización de variables, dimensiones e indicadores</p>
+            <table class="apa-table">
+                <thead>
+                    <tr>
+                        <th>Variable</th>
+                        <th>Definición conceptual</th>
+                        <th>Definición operacional</th>
+                        <th>Dimensión</th>
+                        <th>Indicador</th>
+                        <th>Ítem</th>
+                        <th>Escala</th>
+                    </tr>
+                </thead>
+                <tbody>${filasOVDoc}</tbody>
+            </table>
+            <p class="apa-note"><em>Nota.</em> Estructura operacional de variables adaptada a escala ordinal tipo Likert.</p>
+
+            <h2>Matriz de consistencia</h2>
+            <p class="apa-table-label">Tabla 3</p>
+            <p class="apa-table-title">Matriz de consistencia metodológica del estudio</p>
+            <table class="apa-table">
+                <thead>
+                    <tr>
+                        <th>Problemas</th>
+                        <th>Objetivos</th>
+                        <th>Hipótesis</th>
+                        <th>Variables y dimensiones</th>
+                        <th>Metodología</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>${probsDoc}</td>
+                        <td>${objsDoc}</td>
+                        <td>${hipsDoc}</td>
+                        <td><strong>${d.var1}:</strong><br>${dims1Doc}<br><br><strong>${d.var2}:</strong><br>${dims2Doc}</td>
+                        <td><strong>Enfoque:</strong> ${d.enfoque}<br><strong>Alcance:</strong> ${d.alcance}<br><strong>Población:</strong> ${d.poblacion} (${d.institucion})<br><strong>Lugar y año:</strong> ${d.lugar} - ${d.anio}</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="apa-note"><em>Nota.</em> Síntesis de coherencia interna del proyecto de investigación. Creador de la herramienta: Luis Fernando Cacha Maguiña.</p>
+
+            <h2>Referencias</h2>
+            <p class="ref">Hernández-Sampieri, R., &amp; Mendoza, C. P. (2018). <em>Metodología de la investigación: las rutas cuantitativa, cualitativa y mixta</em>. McGraw-Hill.</p>
+            <p class="ref">Vara-Horna, A. A. (2015). <em>7 pasos para elaborar una tesis</em>. Macro.</p>
+            <p class="ref">Villanueva, L. (2022). <em>Guía práctica de investigación científica</em>.</p>
+        </body>
+        </html>
+    `;
+
+    const blob = new Blob(["\ufeff", htmlAPA7], { type: "application/msword;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = `Proyecto_Tesis_APA7_${d.anio}.doc`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+}
+</script>
+
+</body>
+</html>
